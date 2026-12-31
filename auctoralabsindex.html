@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auctora Labs</title>
+<meta name="description" content="Auctora Labs is the parent company behind SaySo, building technology that gives people their time back.">
+<meta property="og:title" content="Auctora Labs">
+<meta property="og:description" content="Where ideas grow. The parent company behind SaySo.">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF7F0'/%3E%3Cpath d='M18 48 L32 14 L46 48' fill='none' stroke='%235b63dc' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 36 H40' stroke='%23E0934F' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F0;
+    --bg-2:#F3ECDF;
+    --card:#FFFDF9;
+    --line:rgba(29,31,74,.11);
+    --line-strong:rgba(29,31,74,.28);
+    --ink:#1d1f4a;
+    --muted:#5c5e7c;
+    --orange:#E0934F;
+    --orange-text:#A8561A;
+    --blue:#5b63dc;
+    --blue-text:#4850c4;
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:10;
+    background:rgba(251,247,240,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.01em}
+  .brand svg{width:26px;height:26px}
+  .links{display:flex;gap:28px;font-size:14px}
+  .links a{text-decoration:none;color:var(--muted);transition:color .2s}
+  .links a:hover{color:var(--ink)}
+
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+    padding:120px 0 80px}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:72px 72px;opacity:.6;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 30%,transparent 75%)}
+  #waves{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .hint{margin-top:28px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);opacity:.8}
+  @media (hover:none){.hint{display:none}}
+  .glow{position:absolute;width:760px;height:760px;left:50%;top:42%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(232,184,74,.22),rgba(224,147,79,.08) 40%,rgba(224,147,79,0) 65%);
+    animation:breathe 9s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+  .hero .wrap{position:relative;text-align:center}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--blue-text);border:1px solid rgba(91,99,220,.25);background:rgba(91,99,220,.06);
+    padding:7px 14px;border-radius:999px;margin-bottom:32px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,132px);
+    line-height:.95;letter-spacing:-.03em;margin:0 0 28px;font-variation-settings:"opsz" 144}
+  h1 em{font-style:italic;color:var(--orange)}
+  .lede{max-width:560px;margin:0 auto 40px;color:var(--muted);font-size:clamp(17px,2vw,19px)}
+  .cta{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-block;text-decoration:none;font-size:15px;font-weight:500;
+    padding:13px 24px;border-radius:999px;transition:transform .2s,background .2s,border-color .2s}
+  .btn.primary{background:var(--ink);color:var(--bg)}
+  .btn.primary:hover{transform:translateY(-2px);background:var(--blue)}
+  .btn.ghost{border:1px solid var(--line-strong);color:var(--ink);background:rgba(255,253,249,.6)}
+  .btn.ghost:hover{border-color:var(--ink)}
+
+  section.block{padding:120px 0;border-top:1px solid var(--line)}
+  .label{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-text);margin:0 0 20px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.5vw,64px);line-height:1.05;
+    letter-spacing:-.02em;margin:0 0 24px;max-width:16ch;font-variation-settings:"opsz" 144}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .body p{color:var(--muted);margin:0 0 18px;max-width:52ch}
+  .body p strong{color:var(--ink);font-weight:500}
+
+  .meaning{background:var(--bg-2)}
+  .word{font-family:var(--serif);font-size:clamp(72px,12vw,150px);line-height:1;margin:0 0 8px;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+  .word span{color:var(--orange);font-style:italic}
+  .phon{color:var(--muted);font-size:15px;margin:0 0 36px}
+  .roots{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .root{background:var(--card);padding:28px}
+  .root b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;margin-bottom:6px;color:var(--blue-text)}
+  .root p{margin:0;color:var(--muted);font-size:15px}
+
+  .cards{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-top:48px}
+  .card{position:relative;border:1px solid var(--line);border-radius:20px;padding:36px;
+    background:var(--card);text-decoration:none;display:flex;flex-direction:column;min-height:320px;
+    transition:border-color .25s,transform .25s,box-shadow .25s}
+  a.card:hover{border-color:var(--line-strong);transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(29,31,74,.35)}
+  .sayso-logo{display:flex;align-items:center;gap:14px;margin-bottom:auto}
+  .sayso-logo svg{height:44px;width:auto}
+  .sayso-word{font-family:var(--sans);font-weight:600;font-size:40px;letter-spacing:-.03em;line-height:1}
+  .sayso-word .s1{color:#E0934F}.sayso-word .s2{color:#5b63dc}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;margin:40px 0 10px}
+  .card p{color:var(--muted);margin:0 0 24px;font-size:15px}
+  .card .go{font-size:14px;font-weight:500;color:var(--blue-text);display:inline-flex;gap:8px;align-items:center}
+  .card .go i{font-style:normal;transition:transform .2s}
+  a.card:hover .go i{transform:translateX(4px)}
+  .card.soon{border-style:dashed;border-color:var(--line-strong);background:transparent;justify-content:center;align-items:flex-start}
+  .card.soon .seed{width:44px;height:44px;border-radius:50%;border:1px solid rgba(224,147,79,.45);
+    display:grid;place-items:center;margin-bottom:auto;color:var(--orange-text);font-size:22px}
+  .card.soon h3{margin-top:40px}
+
+  .why{margin:8px 0 0;padding:0 0 0 22px;border-left:3px solid var(--orange);max-width:48ch}
+  .why p{font-family:var(--serif);font-size:clamp(19px,2.1vw,22px);line-height:1.5;color:var(--ink);margin:0 0 14px}
+  .why cite{font-style:normal;font-size:14px;font-weight:500;color:var(--orange-text)}
+  .now{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding:18px 24px;
+    border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .now p{margin:0;font-size:15px;color:var(--ink);flex:1;min-width:220px}
+  .now b{font-weight:600;color:var(--blue-text)}
+  .now-date{font-size:13px;color:var(--muted)}
+  .now-dot{width:9px;height:9px;border-radius:50%;background:#3fae6b;box-shadow:0 0 0 0 rgba(63,174,107,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,174,107,.45)}70%{box-shadow:0 0 0 9px rgba(63,174,107,0)}100%{box-shadow:0 0 0 0 rgba(63,174,107,0)}}
+  @media (prefers-reduced-motion:reduce){.now-dot{animation:none}}
+  .founder-card{border:1px solid var(--line);border-radius:20px;padding:36px;background:var(--card)}
+  .avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--serif);font-size:32px;color:#fff;
+    background:linear-gradient(135deg,#E0934F,#5b63dc);margin-bottom:24px}
+  .founder-card h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 4px}
+  .role{color:var(--orange-text);font-size:14px;font-weight:500;margin:0 0 24px}
+  .founder-card a.inline{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:500;text-decoration:none;
+    border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;transition:border-color .2s,background .2s}
+  .founder-card a.inline:hover{border-color:var(--ink);background:var(--bg)}
+
+  .contact{text-align:center}
+  .contact h2{margin:0 auto 20px}
+  .contact .body p{margin:0 auto 36px}
+  .mail{font-family:var(--serif);font-size:clamp(24px,4vw,40px);text-decoration:none;
+    border-bottom:2px solid rgba(224,147,79,.45);padding-bottom:4px;transition:border-color .2s;word-break:break-all}
+  .mail:hover{border-color:var(--orange)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--ink)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .two,.cards{grid-template-columns:1fr;gap:40px}
+    .cards{gap:20px}
+    .roots{grid-template-columns:1fr}
+    .links{display:none}
+    section.block{padding:88px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .glow{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Auctora Labs home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 48 L32 14 L46 48" fill="none" stroke="#5b63dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 36 H40" stroke="#E0934F" stroke-width="5" stroke-linecap="round"/></svg>
+      Auctora Labs
+    </a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#name">The name</a>
+      <a href="#work">Our work</a>
+      <a href="#founder">Founder</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="eyebrow">Auctora Labs</span>
+      <h1>Where ideas<br><em>grow.</em></h1>
+      <p class="lede">We turn ideas into products that make life easier, built with care and designed to give people back their time.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See our work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <p class="hint" aria-hidden="true">Move your cursor to bring the waves into sync</p>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap two">
+      <div class="reveal">
+        <p class="label">About</p>
+        <h2>A home for what comes next.</h2>
+      </div>
+      <div class="body reveal">
+        <p><strong>Auctora Labs is the parent company behind a growing family of products.</strong> We take promising ideas, give them structure and room to grow, and help them become products people rely on, built to make life easier and give people back their most valuable resource: time.</p>
+        <p>We don't limit ourselves to one category. Each project under Auctora has its own identity and its own mission, and they share one belief: good ideas deserve to be built well.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block meaning" id="name">
+    <div class="wrap">
+      <p class="label reveal">The name</p>
+      <p class="word reveal">auc<span>·</span>tor</p>
+      <p class="phon reveal">Latin &nbsp;·&nbsp; /awk-TOR/ &nbsp;·&nbsp; “the one who makes things grow”</p>
+      <div class="roots reveal">
+        <div class="root">
+          <b>augere</b>
+          <p>The Latin verb “to grow” or “to increase,” the root of <em>auctor</em>.</p>
+        </div>
+        <div class="root">
+          <b>auctor</b>
+          <p>The originator: one who brings something into being and helps it flourish.</p>
+        </div>
+        <div class="root">
+          <b>author</b>
+          <p>The English word that descends from it. Every author was first a grower of things.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <p class="label reveal">Our work</p>
+      <h2 class="reveal">What we’re building.</h2>
+      <div class="cards">
+        <a class="card reveal" href="https://saysosync.com" target="_blank" rel="noopener">
+          <div class="sayso-logo">
+            <svg viewBox="0 0 74 68" aria-hidden="true">
+              <rect x="0" y="0" width="12" height="68" rx="6" fill="#5b63dc"/>
+              <rect x="20" y="10" width="12" height="48" rx="6" fill="#E0934F"/>
+              <rect x="40" y="20" width="10" height="28" rx="5" fill="#E8B84A"/>
+              <rect x="58" y="10" width="12" height="48" rx="6" fill="#5b63dc"/>
+            </svg>
+            <span class="sayso-word" aria-label="SaySo"><span class="s1">say</span><span class="s2">so</span></span>
+          </div>
+          <h3>If you say so, it’s on your calendar.</h3>
+          <p><b style="color:var(--ink);font-weight:600">Talk to your calendar.</b> Add, move, or check plans just by saying them, with voice control built right into your calendars. Every morning and evening, SaySo texts you one simple summary of everything ahead, with work and personal together.</p>
+          <span class="go">Visit saysosync.com <i>→</i></span>
+        </a>
+        <div class="card soon reveal">
+          <div class="seed" aria-hidden="true">+</div>
+          <h3>More on the way.</h3>
+          <p>New ideas are taking root. Check back soon.</p>
+        </div>
+      </div>
+      <div class="now reveal">
+        <span class="now-dot" aria-hidden="true"></span>
+        <p><b>Now:</b> SaySo’s first release is coming February 2027.</p>
+        <span class="now-date">Updated December 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="founder">
+    <div class="wrap two">
+      <div class="reveal">
+        <p class="label">Founder</p>
+        <h2>Time is the one thing we can’t get back.</h2>
+        <blockquote class="why">
+          <p>“I build to make people’s lives easier. Time is the one thing none of us can ever get back, so I want to use technology to push past the limits of what ‘efficient’ means, and make sure success never costs anyone more time than it has to.”</p>
+          <cite>Jahnavi Singh, Founder</cite>
+        </blockquote>
+      </div>
+      <div class="founder-card reveal">
+        <div class="avatar" aria-hidden="true">J</div>
+        <h3>Jahnavi Singh</h3>
+        <p class="role">Founder, Auctora Labs &amp; SaySo</p>
+        <div class="body">
+          <p>Jahnavi studies Information Management &amp; Technology at Syracuse University’s iSchool. She founded SaySo and started Auctora Labs as a home for the ideas she builds, all with one goal: technology that gives people their time back.</p>
+        </div>
+        <a class="inline" href="https://www.linkedin.com/in/jahnavi-singh86" target="_blank" rel="noopener">Connect on LinkedIn <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <p class="label reveal">Contact</p>
+      <h2 class="reveal">Let’s build something.</h2>
+      <div class="body reveal"><p>For partnerships, press, or just to say hello.</p></div>
+      <a class="mail reveal" href="mailto:mailtojahnavisingh@gmail.com">mailtojahnavisingh@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Auctora Labs. All rights reserved.</span>
+    <span><a href="https://www.linkedin.com/in/jahnavi-singh86" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="https://saysosync.com" target="_blank" rel="noopener">SaySo</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* Interactive sound waves: lines drift out of phase on their own,
+     and pull together into one synced wave near the cursor. */
+  (function () {
+    const hero = document.querySelector(".hero");
+    const c = document.getElementById("waves");
+    const ctx = c.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const LINES = 9;
+    let w = 0, h = 0, running = true, t0 = performance.now();
+    const m = { x: -1, y: 0, tx: -1, ty: 0, a: 0, ta: 0 };
+
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function point(e) {
+      const r = c.getBoundingClientRect();
+      m.tx = e.clientX - r.left; m.ty = e.clientY - r.top; m.ta = 1;
+      if (m.x < 0) { m.x = m.tx; m.y = m.ty; }
+      if (reduce) draw(0);
+    }
+    hero.addEventListener("pointermove", point);
+    hero.addEventListener("pointerdown", point);
+    hero.addEventListener("pointerleave", () => { m.ta = 0; if (reduce) { m.a = 0; draw(0); } });
+
+    function draw(t) {
+      if (reduce) { m.x = m.tx; m.y = m.ty; m.a = m.ta; }
+      else {
+        m.x += (m.tx - m.x) * 0.08;
+        m.y += (m.ty - m.y) * 0.08;
+        m.a += (m.ta - m.a) * 0.04;
+      }
+      ctx.clearRect(0, 0, w, h);
+      const mid = h * 0.52;
+      const spread = Math.min(h * 0.045, 34);
+      const radius = Math.max(w * 0.2, 200);
+      const half = (LINES - 1) / 2;
+      const p = m.a > 0.02 && m.x >= 0 ? Math.min(0.9, Math.max(0.1, m.x / w)) : 0.5;
+
+      const g = ctx.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, "rgba(91,99,220,0)");
+      g.addColorStop(Math.max(0.02, p - 0.32), "rgba(91,99,220,.55)");
+      g.addColorStop(p, "rgba(224,147,79,1)");
+      g.addColorStop(Math.min(0.98, p + 0.32), "rgba(91,99,220,.55)");
+      g.addColorStop(1, "rgba(91,99,220,0)");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.6;
+
+      for (let i = 0; i < LINES; i++) {
+        const k = i - half;
+        ctx.globalAlpha = 0.22 + 0.5 * (1 - Math.abs(k) / half);
+        ctx.beginPath();
+        for (let x = 0; x <= w + 6; x += 6) {
+          const dx = x - m.x;
+          const inf = m.x < 0 ? 0 : Math.exp(-(dx * dx) / (2 * radius * radius)) * m.a;
+          const phase = t * 0.0011 + k * 0.75 * (1 - inf);
+          const amp = (16 + Math.abs(k) * 3.5) * (1 + inf * 2.4);
+          const base = mid + k * spread * (1 - inf * 0.9) + (m.y - mid) * inf * 0.25;
+          const y = base + Math.sin(x * 0.0075 + phase) * amp
+                         + Math.sin(x * 0.018 - phase * 1.3) * amp * 0.3;
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop(now) {
+      if (!running) return;
+      draw(now - t0);
+      requestAnimationFrame(loop);
+    }
+
+    size();
+    window.addEventListener("resize", () => { size(); if (reduce) draw(0); });
+    if (reduce) { draw(0); return; }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        const was = running; running = e.isIntersecting;
+        if (running && !was) requestAnimationFrame(loop);
+      }).observe(hero);
+    }
+    requestAnimationFrame(loop);
+  })();
+  const els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add("in"));
+  }
+</script>
+</body>
+</html>
